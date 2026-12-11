@@ -86,22 +86,77 @@
     /* ── Reading column ─────────────────────────────────────────────────────── */
     .column { max-width: var(--col-w); margin: 0 auto; padding: 24px 24px 96px; }
 
-    .section { margin-top: 88px; }
+    .section { margin-top: 88px; scroll-margin-top: 24px; }
     .section:first-child { margin-top: 0; }
 
-    .section-label {
+    /* Collapsible sections (native <details>) */
+    .fold > summary {
+      list-style: none; cursor: pointer; display: block; position: relative;
       text-align: center; font-style: italic; color: var(--muted);
-      margin-bottom: 36px;
+      min-height: 44px; padding: 8px 0 0; margin-bottom: 36px;
+      transition: color .15s;
     }
-    .section-label::after {
-      content: ""; display: block; width: 64px; height: 1px; background: var(--line); margin: 14px auto 0;
+    .fold > summary::-webkit-details-marker { display: none; }
+    .fold > summary::after {
+      content: ""; display: block; width: 64px; height: 1px; background: var(--line); margin: 12px auto 0;
     }
+    .fold > summary:hover { color: var(--accent); }
+    .fold:not([open]) > summary { margin-bottom: 0; }
+    .chev {
+      display: inline-block; width: 7px; height: 7px; margin-left: 10px; position: relative; top: -3px;
+      border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+      transform: rotate(45deg); transition: transform .2s cubic-bezier(.32,.72,0,1), top .2s;
+    }
+    .fold:not([open]) > summary .chev { transform: rotate(-45deg); top: -1px; }
+    .section:has(> .fold:not([open])) { margin-top: 28px; }
+    .section:has(> .fold[open]) + .section:has(> .fold:not([open])) { margin-top: 56px; }
+
+    /* Burger / section menu (top right, same two-ellipse motif as the hero) */
+    .menu-btn {
+      position: fixed; top: 14px; right: 14px; z-index: 70;
+      width: 48px; height: 48px; display: grid; place-items: center;
+      background: rgba(249,248,242,.92); border: 1px solid var(--line); border-radius: 50%;
+      color: var(--text); cursor: pointer; transition: border-color .15s, transform .2s cubic-bezier(.32,.72,0,1);
+    }
+    .menu-btn:hover { border-color: var(--text); }
+    .menu-btn:active { transform: scale(.96); }
+    .menu-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1; }
+    .menu-btn .x { display: none; }
+    .menu-btn[aria-expanded="true"] .rings { display: none; }
+    .menu-btn[aria-expanded="true"] .x { display: block; }
+
+    .menu {
+      position: fixed; inset: 0; z-index: 60; background: var(--bg);
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 72px 24px;
+    }
+    .menu[hidden] { display: none; }
+    .menu ul { list-style: none; }
+    .menu a {
+      display: inline-block; padding: 8px 12px; font-size: 1.9rem; font-style: italic; line-height: 1.3;
+      text-decoration: none; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s;
+    }
+    .menu a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .menu .menu-meta { margin-top: 36px; font-size: .95rem; color: var(--muted); }
+    .menu .menu-meta a { font-size: inherit; font-style: normal; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+    body.menu-open { overflow: hidden; }
 
     .bio { white-space: pre-wrap; }
     .bio a, .entry-link, .entry-demo summary, footer a {
       text-decoration: none; border-bottom: 1px solid var(--line); transition: color .15s, border-color .15s;
     }
     .bio a:hover, .entry-link:hover, .entry-demo summary:hover, footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .group + .group { margin-top: 40px; }
+    .group > summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      min-height: 44px; font-style: italic; color: var(--muted);
+      margin-bottom: 28px; border-bottom: 1px solid var(--line); transition: color .15s;
+    }
+    .group > summary::-webkit-details-marker { display: none; }
+    .group > summary:hover { color: var(--accent); }
+    .group:not([open]) > summary { margin-bottom: 0; }
+    .group > summary .chev { margin-left: 0; top: -2px; }
+    .group:not([open]) > summary .chev { transform: rotate(-45deg); top: 0; }
 
     /* ── Entries ────────────────────────────────────────────────────────────── */
     .entry, .edu-entry { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
@@ -112,12 +167,14 @@
     }
     .entry-title, .edu-degree { font-style: italic; font-size: 1.3rem; line-height: 1.3; }
     .entry-year, .edu-year { color: var(--muted); font-size: .9rem; white-space: nowrap; flex-shrink: 0; }
+    .entry-sum { color: var(--text); margin-bottom: 2px; }
     .entry-tags, .edu-inst { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
     .entry-desc, .edu-desc { color: var(--text); margin-bottom: 8px; }
     .edu-desc { margin-bottom: 0; }
 
     .entry-link { font-size: .95rem; color: var(--muted); display: inline-block; }
     .entry-link-dead { font-size: .95rem; color: var(--muted); }
+    .entry-link + .entry-link { margin-left: 18px; }
 
     /* ── Demo video toggle (native details; nothing loads until opened) ─────── */
     .entry-demo { margin-top: 12px; }
@@ -145,6 +202,7 @@
     /* ── Small screens ──────────────────────────────────────────────────────── */
     @media (max-width: 600px) {
       html { font-size: 16px; }
+      .menu a { font-size: 1.6rem; }
       .hero { padding: 32px 16px 28px; }
       .role-line { margin-top: 32px; }
       .section { margin-top: 72px; }
@@ -153,7 +211,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       main { animation: none; opacity: 1; }
-      .down, .entry-demo summary::before { transition: none; }
+      .down, .entry-demo summary::before, .chev, .menu-btn { transition: none; }
     }
     @media (prefers-contrast: more) {
       :root { --muted: #4A443E; --line: rgba(46,42,38,0.4); }
@@ -161,6 +219,27 @@
   </style>
 </head>
 <body>
+
+  <!-- Burger: opens a full-screen section menu -->
+  <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+    <svg viewBox="0 0 26 26" aria-hidden="true">
+      <g class="rings"><ellipse cx="13" cy="9.5" rx="11" ry="6.5"/><ellipse cx="13" cy="16.5" rx="11" ry="6.5"/></g>
+      <path class="x" d="M5 5l16 16M21 5L5 21"/>
+    </svg>
+  </button>
+  <nav class="menu" id="site-menu" aria-label="Sections" hidden>
+    <div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Selected Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#hackathons">Hackathons</a></li>
+        <li><a href="#outside">Outside Work</a></li>
+      </ul>
+      <p class="menu-meta"><a href="mailto:inaya.k.islam@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/inaya-i/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+    </div>
+  </nav>
 
   <!-- ── Main content ──────────────────────────────────────────────────────── -->
   <main>
@@ -192,17 +271,22 @@ For a CV or a chat: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail
     </section>
 
     <!-- ── Selected Work ─────────────────────────────────────────────────────── -->
-    <section class="section" id="work" aria-labelledby="work-label">
-      <p class="section-label" id="work-label">Selected Work</p>
+    <section class="section" id="work">
+      <details class="fold" open>
+        <summary class="section-label" id="work-label"><span>Selected Work</span><i class="chev" aria-hidden="true"></i></summary>
+        <div class="fold-body">
 
-      <!-- ESG Collector -->
-      <div class="entry">
+      <details class="group" open>
+        <summary class="group-label"><span>Personal</span><i class="chev" aria-hidden="true"></i></summary>
+
+<div class="entry">
         <div class="entry-header">
           <span class="entry-title">ESG Collector</span>
           <span class="entry-year">2026</span>
         </div>
+        <p class="entry-sum">Turns messy portfolio-company ESG data into one checked dataset.</p>
         <div class="entry-tags">Python, Streamlit, data validation, human-in-the-loop</div>
-        <p class="entry-desc">Portfolio companies report ESG data in mixed spreadsheets and emails. This merges it into one schema, flags gaps and year-on-year jumps, and publishes only human-approved values, so reports don&#39;t rest on unchecked numbers. Feeds the DDQ Copilot. Mock data: caught 13 of 13 planted problems.</p>
+        <p class="entry-desc">Portfolio companies report in mixed spreadsheets and emails. It flags gaps and year-on-year jumps and publishes only human-approved values, so reports don&#39;t rest on unchecked numbers. Feeds the DDQ Copilot. Mock data: caught 13 of 13 planted problems.</p>
         <a href="https://github.com/Inaya-1/esg-collector" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/esg-collector</a>
         <details class="entry-demo">
           <summary>Watch the 40-second demo</summary>
@@ -214,66 +298,86 @@ For a CV or a chat: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail
         </details>
       </div>
 
-      <!-- DDQ Copilot -->
-      <div class="entry">
+<div class="entry">
         <div class="entry-header">
           <span class="entry-title">DDQ Copilot</span>
           <span class="entry-year">2026</span>
         </div>
+        <p class="entry-sum">Drafts cited answers to investor due diligence questionnaires.</p>
         <div class="entry-tags">Python, Streamlit, retrieval, evaluation</div>
-        <p class="entry-desc">Investor due diligence questionnaires are repetitive and need consistent, sourced answers. This drafts cited answers from a fund&#39;s approved documents and labels each Ready, Needs review or Can&#39;t answer. Mock data: 2 of 10 held-out answers marked ready were wrong.</p>
+        <p class="entry-desc">Questionnaires are repetitive and need consistent, sourced answers. Answers come from a fund&#39;s approved documents, each labelled Ready, Needs review or Can&#39;t answer. Mock data: 2 of 10 held-out answers marked ready were wrong.</p>
         <a href="https://github.com/Inaya-1/ddq-copilot" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/ddq-copilot</a>
       </div>
 
-      <!-- Dojo Data Intelligence Platform -->
-      <div class="entry">
+<div class="entry">
         <div class="entry-header">
-          <span class="entry-title">Dojo Data Intelligence Platform</span>
-          <span class="entry-year">2023–present</span>
+          <span class="entry-title">SustainaBITE</span>
+          <span class="entry-year"></span>
         </div>
-        <div class="entry-tags">Python, Spark, DBT, GCP, TypeScript, Angular</div>
-        <p class="entry-desc">Gives enterprise clients merchant-level insights, using Spark pipelines and forecasting models.</p>
-        <span class="entry-link-dead">— internal</span>
+        <p class="entry-sum">AI meal planner that helps people waste less food.</p>
+        <div class="entry-tags">Lovable, AI, sustainability, food waste</div>
+        <p class="entry-desc">Food waste is a daily, avoidable cost. Personalised to dietary preferences, so people also eat healthier.</p>
+        <a href="https://cyclebite-planner.lovable.app/" class="entry-link" target="_blank" rel="noopener noreferrer">↗ cyclebite-planner.lovable.app</a>
       </div>
 
-      <!-- Multi-Agent Agentic Workflows -->
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Multi-Agent Agentic Workflows</span>
-          <span class="entry-year">2024</span>
-        </div>
-        <div class="entry-tags">Python, LLMs, GCP, multi-agent</div>
-        <p class="entry-desc">Production multi-agent system giving Dojo&#39;s international teams real-time, self-serve reporting.</p>
-        <span class="entry-link-dead">— internal</span>
-      </div>
-
-      <!-- G7 Y7 AI Governance Communiqué -->
-      <div class="entry">
+<div class="entry">
         <div class="entry-header">
           <span class="entry-title">G7 Youth Tech and AI Governance Communiqué</span>
           <span class="entry-year">2025–2026</span>
         </div>
+        <p class="entry-sum">G7 Youth policy recommendations on AI and technology governance.</p>
         <div class="entry-tags">AI Policy, G7, Energy, Governance</div>
-        <p class="entry-desc">Co-authored communiqué language on AI governance and data centre energy. Presented at G7 Summit, Évian; engaging FCDO on recommendations.</p>
-        <span class="entry-link-dead">— policy document</span>
+        <p class="entry-desc">Co-authored the AI governance and data centre energy language. Presented at G7 Summit, Évian; engaging FCDO on recommendations.</p>
+        <a href="https://www.2026-y7-summit.paris/" class="entry-link" target="_blank" rel="noopener noreferrer">↗ 2026 Y7 Summit</a>
+        <a href="media/y7-2026-communique.pdf" class="entry-link" type="application/pdf" target="_blank" rel="noopener noreferrer">↗ Final communiqué (PDF)</a>
+      </div>
+      </details>
+
+      <details class="group" open>
+        <summary class="group-label"><span>Enterprise</span><i class="chev" aria-hidden="true"></i></summary>
+
+<div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Dojo Data Intelligence Platform</span>
+          <span class="entry-year">2023–present</span>
+        </div>
+        <p class="entry-sum">Merchant analytics for enterprise clients.</p>
+        <div class="entry-tags">Python, Spark, DBT, GCP, TypeScript, Angular</div>
+        <p class="entry-desc">Built on Spark pipelines and forecasting models.</p>
+        <span class="entry-link-dead">— internal</span>
       </div>
 
-      <!-- #ask-data Slack Bot -->
-      <div class="entry">
+<div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Multi-Agent Agentic Workflows</span>
+          <span class="entry-year">2024</span>
+        </div>
+        <p class="entry-sum">Multi-agent system for self-serve reporting.</p>
+        <div class="entry-tags">Python, LLMs, GCP, multi-agent</div>
+        <p class="entry-desc">In production across Dojo&#39;s international operations, with real-time reporting.</p>
+        <span class="entry-link-dead">— internal</span>
+      </div>
+
+<div class="entry">
         <div class="entry-header">
           <span class="entry-title">#ask-data Slack Bot</span>
           <span class="entry-year">2024</span>
         </div>
+        <p class="entry-sum">Slack bot that answers the data team&#39;s questions.</p>
         <div class="entry-tags">Python, RAG, GCP Cloud Run, ChromaDB</div>
-        <p class="entry-desc">Answers the data team&#39;s questions from internal docs and routes the rest to the right stakeholder.</p>
+        <p class="entry-desc">Semantic search over internal docs, routing the rest to the right stakeholder.</p>
         <span class="entry-link-dead">— internal</span>
       </div>
-
+      </details>
+        </div>
+      </details>
     </section>
 
     <!-- ── Experience ────────────────────────────────────────────────────────── -->
-    <section class="section" id="experience" aria-labelledby="experience-label">
-      <p class="section-label" id="experience-label">Experience</p>
+    <section class="section" id="experience">
+      <details class="fold">
+        <summary class="section-label" id="experience-label"><span>Experience</span><i class="chev" aria-hidden="true"></i></summary>
+        <div class="fold-body">
 
       <div class="entry">
         <div class="entry-header">
@@ -310,12 +414,15 @@ For a CV or a chat: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail
         <div class="entry-tags">Urenco · London, UK</div>
         <p class="entry-desc">Digital workflow implementation in critical regulated infrastructure.</p>
       </div>
-
+        </div>
+      </details>
     </section>
 
     <!-- ── Education ─────────────────────────────────────────────────────────── -->
-    <section class="section" id="education" aria-labelledby="education-label">
-      <p class="section-label" id="education-label">Education</p>
+    <section class="section" id="education">
+      <details class="fold">
+        <summary class="section-label" id="education-label"><span>Education</span><i class="chev" aria-hidden="true"></i></summary>
+        <div class="fold-body">
 
       <div class="edu-entry">
         <div class="edu-header">
@@ -342,12 +449,15 @@ For a CV or a chat: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail
         <div class="edu-inst">Hornsey School for Girls</div>
         <p class="edu-desc">10 Level 8/9s including Mathematics and English.</p>
       </div>
-
+        </div>
+      </details>
     </section>
 
     <!-- ── Hackathons ───────────────────────────────────────────────────────── -->
-    <section class="section" id="hackathons" aria-labelledby="hackathons-label">
-      <p class="section-label" id="hackathons-label">Hackathons</p>
+    <section class="section" id="hackathons">
+      <details class="fold">
+        <summary class="section-label" id="hackathons-label"><span>Hackathons</span><i class="chev" aria-hidden="true"></i></summary>
+        <div class="fold-body">
 
       <div class="entry">
         <div class="entry-header">
@@ -393,14 +503,19 @@ For a CV or a chat: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail
         <div class="entry-tags">PowerBI, AI, Sustainability</div>
         <p class="entry-desc">Built a sustainability platform for green investment decisions. Company-wide finalist.</p>
       </div>
-
+        </div>
+      </details>
     </section>
 
     <!-- ── Outside work ─────────────────────────────────────────────────────── -->
-    <section class="section" id="outside" aria-labelledby="outside-label">
-      <p class="section-label" id="outside-label">Outside Work</p>
+    <section class="section" id="outside">
+      <details class="fold">
+        <summary class="section-label" id="outside-label"><span>Outside Work</span><i class="chev" aria-hidden="true"></i></summary>
+        <div class="fold-body">
 
       <div class="bio">Half marathon finisher, inflatable 5k veteran, training aerial hoop. I bake when I need to think.</div>
+        </div>
+      </details>
     </section>
 
     </div>
@@ -410,6 +525,46 @@ For a CV or a chat: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail
   <footer>
     © 2026 Inaya Islam · <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a> · <a href="https://www.linkedin.com/in/inaya-i/" target="_blank" rel="noopener noreferrer">linkedin.com/in/inaya-i</a>
   </footer>
+
+
+  <script>
+    (function () {
+      var btn = document.getElementById('menu-btn'), menu = document.getElementById('site-menu');
+      var page = [document.querySelector('main'), document.querySelector('footer')];
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function setMenu(open) {
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menu.hidden = !open;
+        document.body.classList.toggle('menu-open', open);
+        page.forEach(function (el) { if (el) el.inert = open; });
+        if (open) { var a = menu.querySelector('a'); if (a) a.focus(); } else { btn.focus(); }
+      }
+
+      function reveal(id, smooth) {
+        var sec = document.getElementById(id); if (!sec) return;
+        var d = sec.querySelector('details.fold'); if (d) d.open = true;
+        sec.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
+      }
+
+      btn.addEventListener('click', function () { setMenu(menu.hidden); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
+
+      menu.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href^="#"]'); if (!a) return;
+        e.preventDefault();
+        var id = a.getAttribute('href').slice(1);
+        setMenu(false);
+        reveal(id, true);
+        history.replaceState(null, '', '#' + id);
+      });
+
+      // A #section link (on load, or changed later) expands that section
+      if (location.hash.length > 1) reveal(location.hash.slice(1), false);
+      window.addEventListener('hashchange', function () { if (location.hash.length > 1) reveal(location.hash.slice(1), true); });
+    })();
+  </script>
 
 </body>
 </html>
