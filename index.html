@@ -11,487 +11,185 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 
   <style>
-    /* ── Reset ──────────────────────────────────────────────────────────────── */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    /* Resistant-atlas-inspired: paper, one serif, centred column, one line-art motif */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #F9F8F2;
+      --text:   #2E2A26;
+      --muted:  #6A625A;   /* 5.3:1 on --bg */
+      --accent: #7A3E1D;   /* 7.9:1 on --bg */
+      --line:   rgba(46,42,38,0.16);
+      --col-w:  38rem;
     }
 
-    html {
-      font-size: 16px;
-    }
+    html { font-size: 17px; -webkit-text-size-adjust: 100%; }
 
     body {
-      background: #F7F7F5;
-      color: #111111;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 13.5px;
-      line-height: 1.65;
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .16 0 0 0 0 .14 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+      color: var(--text);
+      font-family: 'EB Garamond', 'Noto Naskh Arabic', Garamond, Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
 
-    /* ── Tokens ─────────────────────────────────────────────────────────────── */
-    :root {
-      --bg:       #F7F7F5;
-      --surface:  #FFFFFF;
-      --text:     #111111;
-      --muted:    rgba(17,17,17,0.55);
-      --dim:      rgba(17,17,17,0.4);
-      --accent:   #1A1AFF;
-      --border:   rgba(0,0,0,0.07);
-      --col-w:    640px;
-      --col-ml:   12%;
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    main { opacity: 0; animation: fadein .6s ease .1s forwards; }
+    @keyframes fadein { to { opacity: 1; } }
+
+    /* ── Hero ───────────────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 48px 24px 40px;
     }
 
-    /* ── Page-load fade ─────────────────────────────────────────────────────── */
-    main {
-      opacity: 0;
-      animation: fadein 0.5s ease 0.1s forwards;
+    .mark {
+      position: relative;
+      width: min(100%, 38rem);
+      aspect-ratio: 640 / 330;
+      container-type: inline-size;
     }
+    .mark svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text); }
+    .mark ellipse { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
 
-    @keyframes fadein {
-      to { opacity: 1; }
-    }
-
-    /* ── Header ─────────────────────────────────────────────────────────────── */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 32px;
-      height: 52px;
-      border-bottom: 0.5px solid transparent;
-      transition: border-color 0.2s ease, background 0.2s ease, backdrop-filter 0.2s ease;
-    }
-
-    header.scrolled {
-      background: rgba(247, 247, 245, 0.88);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border-bottom-color: var(--border);
-    }
-
-    .header-name {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
-      color: var(--text);
-      letter-spacing: 0;
-    }
-
-    .header-role {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* ── Main column ─────────────────────────────────────────────────────────── */
-    main {
-      padding-top: 112px;
-      padding-bottom: 96px;
-      margin-left: var(--col-ml);
-      max-width: var(--col-w);
-    }
-
-    /* ── Opening block ───────────────────────────────────────────────────────── */
     .name {
-      font-family: 'Instrument Serif', serif;
-      font-style: italic;
-      font-size: 52px;
-      font-weight: 400;
-      line-height: 1.05;
-      color: var(--text);
-      margin-bottom: 14px;
+      position: absolute; left: 12%; top: 13%;
+      font-weight: 400; font-style: italic;
+      font-size: 9.2cqw; line-height: 1; white-space: nowrap;
+    }
+    .tagline {
+      position: absolute; right: 12%; top: 71%;
+      font-size: 4.1cqw; line-height: 1; white-space: nowrap; color: var(--muted);
     }
 
-    .role-line {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 40px;
-    }
+    .role-line { margin-top: 44px; color: var(--muted); }
+    .role-line b { font-weight: 400; font-style: italic; color: var(--text); }
 
-    .bio {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--text);
-      white-space: pre-wrap;
+    .down {
+      margin-top: 28px; display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; color: var(--text); text-decoration: none;
+      transition: transform .25s cubic-bezier(.32,.72,0,1);
     }
+    .down:hover { transform: translateY(4px); }
+    .down svg { width: 26px; height: 26px; }
 
-    .bio a {
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 0.5px solid var(--dim);
-      transition: color 0.15s, border-color 0.15s;
-    }
+    /* ── Reading column ─────────────────────────────────────────────────────── */
+    .column { max-width: var(--col-w); margin: 0 auto; padding: 24px 24px 96px; }
 
-    .bio a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
+    .section { margin-top: 88px; }
+    .section:first-child { margin-top: 0; }
 
-    /* ── Section spacing ─────────────────────────────────────────────────────── */
-    .section {
-      margin-top: 72px;
-    }
-
-    /* ── Section label ───────────────────────────────────────────────────────── */
     .section-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text);
-      opacity: 0.4;
-      margin-bottom: 32px;
+      text-align: center; font-style: italic; color: var(--muted);
+      margin-bottom: 36px;
+    }
+    .section-label::after {
+      content: ""; display: block; width: 64px; height: 1px; background: var(--line); margin: 14px auto 0;
     }
 
-    /* ── Flat list entries (projects + experience) ───────────────────────────── */
-    .entry {
-      padding-bottom: 24px;
-      margin-bottom: 24px;
-      border-bottom: 0.5px solid var(--border);
+    .bio { white-space: pre-wrap; }
+    .bio a, .entry-link, .entry-demo summary, footer a {
+      text-decoration: none; border-bottom: 1px solid var(--line); transition: color .15s, border-color .15s;
     }
+    .bio a:hover, .entry-link:hover, .entry-demo summary:hover, footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-    .entry:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
+    /* ── Entries ────────────────────────────────────────────────────────────── */
+    .entry, .edu-entry { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+    .entry:last-child, .edu-entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .entry-header, .edu-header {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 2px;
     }
+    .entry-title, .edu-degree { font-style: italic; font-size: 1.3rem; line-height: 1.3; }
+    .entry-year, .edu-year { color: var(--muted); font-size: .9rem; white-space: nowrap; flex-shrink: 0; }
+    .entry-tags, .edu-inst { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+    .entry-desc, .edu-desc { color: var(--text); margin-bottom: 8px; }
+    .edu-desc { margin-bottom: 0; }
 
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 4px;
-    }
+    .entry-link { font-size: .95rem; color: var(--muted); display: inline-block; }
+    .entry-link-dead { font-size: .95rem; color: var(--muted); }
 
-    .entry-title {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--text);
-    }
-
-    .entry-year {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .entry-tags {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--text);
-      opacity: 0.4;
-      margin-bottom: 8px;
-    }
-
-    .entry-desc {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 6px;
-    }
-
-    .entry-link {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-
-    .entry-link:hover {
-      color: var(--accent);
-    }
-
-    /* ── Demo video toggle (native <details>, nothing loads until opened) ───── */
-    .entry-demo { margin-top: 10px; }
-
+    /* ── Demo video toggle (native details; nothing loads until opened) ─────── */
+    .entry-demo { margin-top: 12px; }
     .entry-demo summary {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      color: var(--muted);
-      cursor: pointer;
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 32px;
-      transition: color 0.15s;
+      font-size: .95rem; color: var(--muted); cursor: pointer; list-style: none;
+      display: inline-flex; align-items: center; gap: 8px; min-height: 32px;
     }
-
     .entry-demo summary::-webkit-details-marker { display: none; }
-    .entry-demo summary::before { content: "\25B8"; display: inline-block; transition: transform 0.2s cubic-bezier(.32,.72,0,1); }
+    .entry-demo summary::before { content: "\25B8"; display: inline-block; transition: transform .2s cubic-bezier(.32,.72,0,1); }
     .entry-demo[open] summary::before { transform: rotate(90deg); }
-    .entry-demo summary:hover { color: var(--accent); }
-    .entry-demo summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
     .entry-demo video {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      margin-top: 8px;
-      border: 0.5px solid var(--border);
-      border-radius: 4px;
-      background: var(--surface);
+      display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px; background: #fff;
     }
+    .demo-note { color: var(--muted); font-size: .85rem; font-style: italic; margin-top: 6px; }
+    .demo-note a { text-decoration: none; border-bottom: 1px solid var(--line); }
+    .demo-note a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-    .demo-note {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--text);
-      opacity: 0.4;
-      margin-top: 6px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .entry-demo summary::before { transition: none; }
-    }
-
-    .entry-link-dead {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      color: var(--text);
-      opacity: 0.25;
-    }
-
-    /* ── Education (plain prose list) ───────────────────────────────────────── */
-    .edu-entry {
-      padding-bottom: 22px;
-      margin-bottom: 22px;
-      border-bottom: 0.5px solid var(--border);
-    }
-
-    .edu-entry:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .edu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 3px;
-    }
-
-    .edu-degree {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .edu-year {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .edu-inst {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--text);
-      opacity: 0.4;
-      margin-bottom: 6px;
-    }
-
-    .edu-desc {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    /* ── Footer ──────────────────────────────────────────────────────────────── */
+    /* ── Footer ─────────────────────────────────────────────────────────────── */
     footer {
-      margin-left: var(--col-ml);
-      max-width: var(--col-w);
-      padding-bottom: 48px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--text);
-      opacity: 0.35;
+      max-width: var(--col-w); margin: 0 auto; padding: 0 24px 56px;
+      text-align: center; color: var(--muted); font-size: .9rem;
     }
 
-    footer a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.15s, opacity 0.15s;
-    }
-
-    footer a:hover {
-      color: var(--accent);
-      opacity: 1;
-    }
-
-    /* ── Floating circuit SVG ────────────────────────────────────────────────── */
-    .float-sig {
-      position: fixed;
-      bottom: 48px;
-      right: 48px;
-      width: 80px;
-      height: 80px;
-      opacity: 0.12;
-      pointer-events: none;
-      z-index: 0;
-      animation: drift 25s ease-in-out infinite;
-    }
-
-    @keyframes drift {
-      0%   { transform: translate(0px, 0px) rotate(0deg); }
-      25%  { transform: translate(-6px, -10px) rotate(3deg); }
-      50%  { transform: translate(4px, -16px) rotate(-2deg); }
-      75%  { transform: translate(-8px, -6px) rotate(4deg); }
-      100% { transform: translate(0px, 0px) rotate(0deg); }
-    }
-
-    /* ── Responsive — tablet ─────────────────────────────────────────────────── */
-    @media (max-width: 900px) {
-      :root {
-        --col-ml: 8%;
-      }
-
-      main {
-        padding-right: 32px;
-      }
-    }
-
-    /* ── Responsive — mobile ─────────────────────────────────────────────────── */
+    /* ── Small screens ──────────────────────────────────────────────────────── */
     @media (max-width: 600px) {
-      :root {
-        --col-ml: 5%;
-      }
-
-      main {
-        padding-right: 20px;
-        padding-top: 96px;
-      }
-
-      header {
-        padding: 0 20px;
-      }
-
-      footer {
-        padding-right: 20px;
-      }
-
-      .name {
-        font-size: 42px;
-      }
-
-      body {
-        font-size: 12.5px;
-      }
-
-      .bio {
-        font-size: 12.5px;
-      }
-
-      .float-sig {
-        width: 56px;
-        height: 56px;
-        bottom: 24px;
-        right: 24px;
-      }
+      html { font-size: 16px; }
+      .hero { padding: 32px 16px 28px; }
+      .role-line { margin-top: 32px; }
+      .section { margin-top: 72px; }
+      .entry-header, .edu-header { flex-direction: column; gap: 0; }
     }
 
-    @media (max-width: 480px) {
-      .header-role {
-        display: none;
-      }
-    }
-
-    /* ── Reduced motion ──────────────────────────────────────────────────────── */
     @media (prefers-reduced-motion: reduce) {
-      main {
-        animation: none;
-        opacity: 1;
-      }
-
-      .float-sig {
-        animation: none;
-      }
-
-      header {
-        transition: none;
-      }
+      main { animation: none; opacity: 1; }
+      .down, .entry-demo summary::before { transition: none; }
+    }
+    @media (prefers-contrast: more) {
+      :root { --muted: #4A443E; --line: rgba(46,42,38,0.4); }
     }
   </style>
 </head>
 <body>
 
-  <!-- ── Header ───────────────────────────────────────────────────────────── -->
-  <header id="site-header">
-    <span class="header-name">Inaya Islam</span>
-    <span class="header-role">Engineer · Policy · Builder</span>
-  </header>
-
-  <!-- ── Floating signature element — minimal neural network ─────────────── -->
-  <!--
-    3-layer neural net: 2 inputs → 3 hidden → 1 output
-    Every connection drawn as a thin line; nodes as small circles.
-    Directly references the ML/agentic work.
-  -->
-  <svg class="float-sig" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <!-- Input → Hidden connections (6 lines) -->
-    <line x1="10" y1="27" x2="40" y2="14" stroke="#111" stroke-width="0.6"/>
-    <line x1="10" y1="27" x2="40" y2="40" stroke="#111" stroke-width="0.6"/>
-    <line x1="10" y1="27" x2="40" y2="66" stroke="#111" stroke-width="0.6"/>
-    <line x1="10" y1="53" x2="40" y2="14" stroke="#111" stroke-width="0.6"/>
-    <line x1="10" y1="53" x2="40" y2="40" stroke="#111" stroke-width="0.6"/>
-    <line x1="10" y1="53" x2="40" y2="66" stroke="#111" stroke-width="0.6"/>
-    <!-- Hidden → Output connections (3 lines) -->
-    <line x1="40" y1="14" x2="70" y2="40" stroke="#111" stroke-width="0.6"/>
-    <line x1="40" y1="40" x2="70" y2="40" stroke="#111" stroke-width="0.6"/>
-    <line x1="40" y1="66" x2="70" y2="40" stroke="#111" stroke-width="0.6"/>
-    <!-- Input layer nodes -->
-    <circle cx="10" cy="27" r="2.5" fill="#111"/>
-    <circle cx="10" cy="53" r="2.5" fill="#111"/>
-    <!-- Hidden layer nodes -->
-    <circle cx="40" cy="14" r="2.5" fill="#111"/>
-    <circle cx="40" cy="40" r="2.5" fill="#111"/>
-    <circle cx="40" cy="66" r="2.5" fill="#111"/>
-    <!-- Output node -->
-    <circle cx="70" cy="40" r="2.5" fill="#111"/>
-  </svg>
-
   <!-- ── Main content ──────────────────────────────────────────────────────── -->
   <main>
 
-    <!-- Opening block -->
-    <h1 class="name">Inaya Islam</h1>
-    <p class="role-line">Forward Deployed AI Engineer, Dojo&nbsp;&nbsp;·&nbsp;&nbsp;G7 UK Youth Tech &amp; AI Delegate</p>
+    <!-- Hero: two overlapping ellipses are the single decorative motif -->
+    <header class="hero">
+      <div class="mark">
+        <svg viewBox="0 0 640 330" aria-hidden="true" preserveAspectRatio="none">
+          <ellipse cx="320" cy="108" rx="316" ry="104"/>
+          <ellipse cx="320" cy="222" rx="316" ry="104"/>
+        </svg>
+        <h1 class="name">Inaya Islam</h1>
+        <p class="tagline">Engineer · Policy · Builder</p>
+      </div>
+      <p class="role-line">AI Engineer, Dojo Tech&nbsp;&nbsp;·&nbsp;&nbsp;G7 UK Youth Tech &amp; AI Delegate</p>
+      <a class="down" href="#about" aria-label="Scroll to the introduction">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M13 3v19M6 15l7 7 7-7"/></svg>
+      </a>
+    </header>
 
+    <div class="column">
+
+    <section class="section" id="about" aria-label="About">
     <div class="bio">I build production AI products and advise on the policies that govern them.
 
-At Dojo Tech, I've engineered multi-agent agentic workflows for self-serve reporting across international operations, and led data strategy across the Spainish, Italian, Irish and UK markets.
+I&#39;m an AI Engineer at Dojo Tech. I also represent UK youth in AI and tech policy at the international level, presenting communiqué language to world leaders and heads of state.
 
-As a UK delegate to the G7 Youth 7 Summit, I co-authored communiqué language on AI governance, data centre environmental standards, and mechanisms requiring tech companies to finance their rising energy demands. I've presented proposals to ENGIE's Chief Economics Officer and engaged directly with the UK Ambassador to France.
-
-I hold a First Class BSc in Digital and Technology Solutions with a focus in Data Science that I gained as a degree apprentice while simultaneously working.
-
-Five hackathon wins. One policy summit. Probably too many Spark pipelines.
-
-For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a></div>
+For a CV or a chat: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a></div>
+    </section>
 
     <!-- ── Selected Work ─────────────────────────────────────────────────────── -->
     <section class="section" id="work" aria-labelledby="work-label">
@@ -504,14 +202,15 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">2026</span>
         </div>
         <div class="entry-tags">Python, Streamlit, data validation, human-in-the-loop</div>
-        <p class="entry-desc">Turns mixed portfolio-company spreadsheets and emails into one ESG schema, flags gaps and year-on-year jumps, drafts follow-up questions, and publishes only human-approved values. Feeds the DDQ Copilot. Mock data: caught 13 of 13 planted problems; the scores are optimistic because I wrote the checks.</p>
+        <p class="entry-desc">Portfolio companies report ESG data in mixed spreadsheets and emails. This merges it into one schema, flags gaps and year-on-year jumps, and publishes only human-approved values, so reports don&#39;t rest on unchecked numbers. Feeds the DDQ Copilot. Mock data: caught 13 of 13 planted problems.</p>
         <a href="https://github.com/Inaya-1/esg-collector" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/esg-collector</a>
         <details class="entry-demo">
           <summary>Watch the 40-second demo</summary>
-          <video controls preload="none" playsinline poster="media/esg-collector-poster.jpg" aria-label="40-second silent walkthrough of the ESG Collector: reading files, the review screen, the DDQ before and after, and the measured results">
+          <video controls preload="metadata" playsinline poster="media/esg-collector-poster.jpg" aria-label="40-second silent walkthrough of the ESG Collector: reading files, the review screen, the DDQ before and after, and the measured results">
             <source src="media/esg-collector-demo.mp4" type="video/mp4" />
+            Your browser can&#39;t play this video. <a href="media/esg-collector-demo.mp4">Open the file directly</a>.
           </video>
-          <p class="demo-note">Silent, with on-screen text. Fictional data.</p>
+          <p class="demo-note">Silent, with on-screen text. Fictional data. <a href="media/esg-collector-demo.mp4">Open file</a></p>
         </details>
       </div>
 
@@ -522,7 +221,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">2026</span>
         </div>
         <div class="entry-tags">Python, Streamlit, retrieval, evaluation</div>
-        <p class="entry-desc">Drafts answers to investor due diligence questionnaires from a fund's approved answers and documents. Every answer is cited and labelled Ready, Needs review or Can't answer. Mock data: on 20 held-out questions, 2 of 10 answers marked ready were wrong, and I report that openly.</p>
+        <p class="entry-desc">Investor due diligence questionnaires are repetitive and need consistent, sourced answers. This drafts cited answers from a fund&#39;s approved documents and labels each Ready, Needs review or Can&#39;t answer. Mock data: 2 of 10 held-out answers marked ready were wrong.</p>
         <a href="https://github.com/Inaya-1/ddq-copilot" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/ddq-copilot</a>
       </div>
 
@@ -533,7 +232,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">2023–present</span>
         </div>
         <div class="entry-tags">Python, Spark, DBT, GCP, TypeScript, Angular</div>
-        <p class="entry-desc"> Delivers merchant-level insights to enterprise clients via large-scale Spark pipelines and forecasting models.</p>
+        <p class="entry-desc">Gives enterprise clients merchant-level insights, using Spark pipelines and forecasting models.</p>
         <span class="entry-link-dead">— internal</span>
       </div>
 
@@ -544,7 +243,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">2024</span>
         </div>
         <div class="entry-tags">Python, LLMs, GCP, multi-agent</div>
-        <p class="entry-desc">Production agentic system enabling real-time self-serve reporting across Dojo's international operations.</p>
+        <p class="entry-desc">Production multi-agent system giving Dojo&#39;s international teams real-time, self-serve reporting.</p>
         <span class="entry-link-dead">— internal</span>
       </div>
 
@@ -555,7 +254,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">2025–2026</span>
         </div>
         <div class="entry-tags">AI Policy, G7, Energy, Governance</div>
-        <p class="entry-desc">Co-authored intergovernmental communiqué language on AI governance and data centre energy standards. Presented at G7 Summit, Évian. Engaging FCDO to advance recommendations.</p>
+        <p class="entry-desc">Co-authored communiqué language on AI governance and data centre energy. Presented at G7 Summit, Évian; engaging FCDO on recommendations.</p>
         <span class="entry-link-dead">— policy document</span>
       </div>
 
@@ -566,41 +265,8 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">2024</span>
         </div>
         <div class="entry-tags">Python, RAG, GCP Cloud Run, ChromaDB</div>
-        <p class="entry-desc">Internal AI Q&amp;A bot for Dojo's data team. Semantic search over internal docs, FAQ automation, stakeholder routing.</p>
+        <p class="entry-desc">Answers the data team&#39;s questions from internal docs and routes the rest to the right stakeholder.</p>
         <span class="entry-link-dead">— internal</span>
-      </div>
-
-      <!-- Menza Dashboard Extractor -->
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Menza Dashboard Extractor</span>
-          <span class="entry-year">2024</span>
-        </div>
-        <div class="entry-tags">Python, Playwright, tRPC, Clerk, CLI</div>
-        <p class="entry-desc">Automated dashboard extraction tool. Authenticates via Clerk JS SDK, pulls data from tRPC endpoints, exports to JSON or CSV.</p>
-        <a href="https://github.com/Inaya-1/menza.test" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/menza.test</a>
-      </div>
-
-      <!-- Action for Humanity Housing Platform -->
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Action for Humanity Housing Platform</span>
-          <span class="entry-year">2023</span>
-        </div>
-        <div class="entry-tags">Web, GIS, Humanitarian</div>
-        <p class="entry-desc">Won Imperial College London STEMM Hackathon. Web application tracking community rebuilding efforts for refugees. Solutions now implemented by the charity in a refugee camp in Syria.</p>
-        <span class="entry-link-dead">—</span>
-      </div>
-
-      <!-- Investec ESG Dashboard -->
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Investec ESG Dashboard</span>
-          <span class="entry-year">2022</span>
-        </div>
-        <div class="entry-tags">PowerBI, AI, Sustainability</div>
-        <p class="entry-desc">Real-time ESG dashboard for green investment decision-making. Won Investec company wide hackathon.</p>
-        <span class="entry-link-dead">—</span>
       </div>
 
     </section>
@@ -615,7 +281,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">July 2022 – Present</span>
         </div>
         <div class="entry-tags">Dojo Tech · London, UK</div>
-        <p class="entry-desc">Building production AI systems, data pipelines, and customer facing analytics products. Led international data strategy across 3 markets.</p>
+        <p class="entry-desc">Production AI systems, data pipelines and customer-facing analytics. Led data strategy across 3 markets.</p>
       </div>
 
       <div class="entry">
@@ -624,7 +290,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">Jan 2026 – Present</span>
         </div>
         <div class="entry-tags">Y7 / UK FCDO · Paris, France</div>
-        <p class="entry-desc">Co-authoring intergovernmental AI governance language. Engaging ministers, ambassadors, and senior industry figures.</p>
+        <p class="entry-desc">Co-authoring AI governance language; engaging ministers, ambassadors and senior industry figures.</p>
       </div>
 
       <div class="entry">
@@ -633,7 +299,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">June 2022</span>
         </div>
         <div class="entry-tags">Investec · London, UK</div>
-        <p class="entry-desc">AI integration for sustainability and climate risk. ESG dashboard won company-wide hackathon.</p>
+        <p class="entry-desc">AI for sustainability and climate risk. ESG dashboard was a company-wide hackathon finalist.</p>
       </div>
 
       <div class="entry">
@@ -657,7 +323,6 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="edu-year">2022–2025</span>
         </div>
         <div class="edu-inst">QA University of Roehampton · First Class Honours</div>
-        <p class="edu-desc">Software engineering, data science, cyber security, technology consulting.</p>
       </div>
 
       <div class="edu-entry">
@@ -690,7 +355,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">1st place</span>
         </div>
         <div class="entry-tags">Web, GIS, Humanitarian</div>
-        <p class="entry-desc">Led a team of five to build a web application tracking community rebuilding efforts for refugees on behalf of Action for Humanity. The housing solutions developed are now being implemented by the charity.</p>
+        <p class="entry-desc">Led a team of five to build a web app tracking refugee rebuilding efforts for Action for Humanity. The charity is now implementing the housing solutions.</p>
       </div>
 
       <div class="entry">
@@ -699,7 +364,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">1st place</span>
         </div>
         <div class="entry-tags">GCP, Billing, Internal</div>
-        <p class="entry-desc">Developed an itemised billing system built on GCP products. Won first place at this internal hackathon.</p>
+        <p class="entry-desc">Built an itemised billing system on GCP. Internal hackathon.</p>
       </div>
 
       <div class="entry">
@@ -708,7 +373,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">1st place</span>
         </div>
         <div class="entry-tags">Web, Fintech, Tax</div>
-        <p class="entry-desc">Led a team of ten to build a digital taxation and receipts application, streamlining tax management and receipt tracking end-to-end.</p>
+        <p class="entry-desc">Led a team of ten to build a digital taxation and receipts app.</p>
       </div>
 
       <div class="entry">
@@ -717,7 +382,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">1st place</span>
         </div>
         <div class="entry-tags">EdTech, Gamification, Web</div>
-        <p class="entry-desc">Led a team of four to build an educational technology platform enhancing STEM learning through gamification and structured roadmap design.</p>
+        <p class="entry-desc">Led a team of four to build a gamified STEM learning platform.</p>
       </div>
 
       <div class="entry">
@@ -726,7 +391,7 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
           <span class="entry-year">Finalist</span>
         </div>
         <div class="entry-tags">PowerBI, AI, Sustainability</div>
-        <p class="entry-desc">Built a sustainability-focused platform for green investment decision-making. Recognised as a finalist company-wide.</p>
+        <p class="entry-desc">Built a sustainability platform for green investment decisions. Company-wide finalist.</p>
       </div>
 
     </section>
@@ -735,25 +400,16 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
     <section class="section" id="outside" aria-labelledby="outside-label">
       <p class="section-label" id="outside-label">Outside Work</p>
 
-      <div class="bio">Half marathon finisher. Inflatable 5k veteran. Currently training aerial hoop — somewhere between circus and pilates, which feels about right.
-
-I bake when I need to think. Brownies mostly, occasionally something I see on TikTok.</div>
+      <div class="bio">Half marathon finisher, inflatable 5k veteran, training aerial hoop. I bake when I need to think.</div>
     </section>
 
+    </div>
   </main>
 
   <!-- ── Footer ────────────────────────────────────────────────────────────── -->
   <footer>
     © 2026 Inaya Islam · <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a> · <a href="https://www.linkedin.com/in/inaya-i/" target="_blank" rel="noopener noreferrer">linkedin.com/in/inaya-i</a>
   </footer>
-
-  <script>
-    // Header border appears after 40px scroll
-    const hdr = document.getElementById('site-header');
-    window.addEventListener('scroll', () => {
-      hdr.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
-  </script>
 
 </body>
 </html>
