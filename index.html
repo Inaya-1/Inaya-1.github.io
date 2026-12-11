@@ -219,6 +219,51 @@
       color: var(--accent);
     }
 
+    /* ── Demo video toggle (native <details>, nothing loads until opened) ───── */
+    .entry-demo { margin-top: 10px; }
+
+    .entry-demo summary {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      transition: color 0.15s;
+    }
+
+    .entry-demo summary::-webkit-details-marker { display: none; }
+    .entry-demo summary::before { content: "\25B8"; display: inline-block; transition: transform 0.2s cubic-bezier(.32,.72,0,1); }
+    .entry-demo[open] summary::before { transform: rotate(90deg); }
+    .entry-demo summary:hover { color: var(--accent); }
+    .entry-demo summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    .entry-demo video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      margin-top: 8px;
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+    }
+
+    .demo-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--text);
+      opacity: 0.4;
+      margin-top: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .entry-demo summary::before { transition: none; }
+    }
+
     .entry-link-dead {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 12px;
@@ -461,6 +506,13 @@ For a CV, to talk or to send a meme, email me: <a href="mailto:inaya.k.islam@gma
         <div class="entry-tags">Python, Streamlit, data validation, human-in-the-loop</div>
         <p class="entry-desc">Turns mixed portfolio-company spreadsheets and emails into one ESG schema, flags gaps and year-on-year jumps, drafts follow-up questions, and publishes only human-approved values. Feeds the DDQ Copilot. Mock data: caught 13 of 13 planted problems; the scores are optimistic because I wrote the checks.</p>
         <a href="https://github.com/Inaya-1/esg-collector" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/esg-collector</a>
+        <details class="entry-demo">
+          <summary>Watch the 40-second demo</summary>
+          <video controls preload="none" playsinline poster="media/esg-collector-poster.jpg" aria-label="40-second silent walkthrough of the ESG Collector: reading files, the review screen, the DDQ before and after, and the measured results">
+            <source src="media/esg-collector-demo.mp4" type="video/mp4" />
+          </video>
+          <p class="demo-note">Silent, with on-screen text. Fictional data.</p>
+        </details>
       </div>
 
       <!-- DDQ Copilot -->
