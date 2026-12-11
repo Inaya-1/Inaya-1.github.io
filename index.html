@@ -153,7 +153,9 @@
     .menu {
       position: fixed; inset: 0; z-index: 60; background: var(--bg);
       display: flex; align-items: center; justify-content: center; text-align: center; padding: 72px 24px;
+      opacity: 0; transition: opacity .2s ease;
     }
+    .menu.show { opacity: 1; }
     .menu[hidden] { display: none; }
     .menu ul { list-style: none; }
     .menu a {
@@ -258,7 +260,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       main { animation: none; opacity: 1; }
-      .down, .entry-demo summary::before, .chev, .menu-btn { transition: none; }
+      .down, .entry-demo summary::before, .chev, .menu-btn, .menu { transition: none; }
     }
     @media (prefers-contrast: more) {
       :root { --muted: #4A443E; --line: rgba(46,42,38,0.4); }
@@ -513,7 +515,7 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
 
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">Earlier</span>
+          <span class="entry-title">Internships</span>
           <span class="entry-year">2022</span>
         </div>
         <p class="entry-desc">Data &amp; AI Analyst at Investec (June). ServiceNow Analyst at Urenco (April to June).</p>
@@ -624,7 +626,8 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
       function setMenu(open) {
         btn.setAttribute('aria-expanded', open);
         btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        menu.hidden = !open;
+        if (open) { menu.hidden = false; void menu.offsetWidth; menu.classList.add('show'); }
+        else { menu.classList.remove('show'); menu.hidden = true; }
         document.body.classList.toggle('menu-open', open);
         page.forEach(function (el) { if (el) el.inert = open; });
         if (open) { var a = menu.querySelector('a'); if (a) a.focus(); } else { btn.focus(); }
