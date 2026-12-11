@@ -210,6 +210,14 @@
       .role-line { margin-top: 36px; }
     }
 
+    /* ── Touch: 44px tap areas for text links without moving the underline ─── */
+    @media (pointer: coarse), (max-width: 600px) {
+      .bio a, .entry-link, .entry-demo summary, .demo-note a, footer a { position: relative; }
+      .bio a::after, .entry-link::after, .entry-demo summary::after, .demo-note a::after, footer a::after {
+        content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%);
+      }
+    }
+
     /* ── Small screens ──────────────────────────────────────────────────────── */
     @media (max-width: 600px) {
       html { font-size: 16px; }
