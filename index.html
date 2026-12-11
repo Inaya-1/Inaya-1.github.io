@@ -116,6 +116,14 @@
     .section:has(> .fold[open]) + .section:has(> .fold:not([open])) { margin-top: 56px; }
 
     /* Burger / section menu (top right, same two-ellipse motif as the hero) */
+    .logo {
+      position: absolute; top: 14px; left: 14px; z-index: 60;
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%; background: rgba(249,248,242,.92);
+      color: var(--text); text-decoration: none; font-style: italic; font-size: 1.2rem; letter-spacing: -.03em; line-height: 1;
+      transition: border-color .15s;
+    }
+    .logo:hover { border-color: var(--text); }
     .menu-btn {
       position: fixed; top: 14px; right: 14px; z-index: 70;
       width: 48px; height: 48px; display: grid; place-items: center;
@@ -241,6 +249,7 @@
 <body>
 
   <!-- Burger: opens a full-screen section menu -->
+  <a class="logo" href="./" aria-label="Inaya Islam, back to the top">II</a>
   <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
     <svg viewBox="0 0 26 26" aria-hidden="true">
       <g class="rings"><ellipse cx="13" cy="9.5" rx="11" ry="6.5"/><ellipse cx="13" cy="16.5" rx="11" ry="6.5"/></g>
@@ -283,7 +292,7 @@
 
 I&#39;m an AI Engineer at Dojo Tech. I also represent UK youth in AI and tech policy at the international level, presenting communiqué language to world leaders and heads of state.
 
-For a CV or a chat: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a></div>
+Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a></div>
     </section>
       </div>
       <a class="down" href="#work" aria-label="Scroll to selected work">
@@ -528,7 +537,7 @@ For a CV or a chat: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail
         <summary class="section-label" id="outside-label"><span>Outside Work</span><i class="chev" aria-hidden="true"></i></summary>
         <div class="fold-body">
 
-      <div class="bio">Half marathon finisher, inflatable 5k veteran, training aerial hoop. I bake when I need to think.</div>
+      <div class="bio">Training for a marathon. Love trying new hobbies (yes, that includes aerial hoop circus training). I bake when I need to think.</div>
         </div>
       </details>
     </section>
