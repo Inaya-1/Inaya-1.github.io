@@ -73,7 +73,10 @@
       container-type: inline-size;
     }
     .mark svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text); }
-    .mark ellipse { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .mark ellipse { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; animation: drift-down 9s ease-in-out infinite alternate; }
+    .mark ellipse:nth-of-type(2) { animation-name: drift-up; }
+    @keyframes drift-down { to { transform: translateY(7px); } }
+    @keyframes drift-up   { to { transform: translateY(-7px); } }
 
     .name {
       position: absolute; left: 12%; top: 13%;
@@ -260,6 +263,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       main { animation: none; opacity: 1; }
+      .mark ellipse { animation: none; }
       .down, .entry-demo summary::before, .chev, .menu-btn, .menu { transition: none; }
     }
     @media (prefers-contrast: more) {
