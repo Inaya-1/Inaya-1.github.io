@@ -72,6 +72,9 @@
       font-size: 4.1cqw; line-height: 1; white-space: nowrap; color: var(--muted);
     }
 
+    .hero-grid { display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .hero-art { display: flex; flex-direction: column; align-items: center; width: 100%; }
+    #about { margin-top: 40px; max-width: var(--col-w); text-align: left; }
     .role-line { margin-top: 44px; color: var(--muted); }
     .role-line b { font-weight: 400; font-style: italic; color: var(--text); }
 
@@ -84,7 +87,7 @@
     .down svg { width: 26px; height: 26px; }
 
     /* ── Reading column ─────────────────────────────────────────────────────── */
-    .column { max-width: var(--col-w); margin: 0 auto; padding: 24px 24px 96px; }
+    .column { max-width: var(--col-w); margin: 0 auto; padding: 56px 24px 96px; }
 
     .section { margin-top: 88px; scroll-margin-top: 24px; }
     .section:first-child { margin-top: 0; }
@@ -199,6 +202,14 @@
       text-align: center; color: var(--muted); font-size: .9rem;
     }
 
+    /* ── Wide screens: ellipses left, introduction right ────────────────────── */
+    @media (min-width: 960px) {
+      .hero-grid { flex-direction: row; justify-content: center; align-items: center; gap: 72px; max-width: 1180px; margin: 0 auto; }
+      .hero-art { flex: 0 1 38rem; width: auto; }
+      #about { flex: 0 1 24rem; margin-top: 0; }
+      .role-line { margin-top: 36px; }
+    }
+
     /* ── Small screens ──────────────────────────────────────────────────────── */
     @media (max-width: 600px) {
       html { font-size: 16px; }
@@ -246,6 +257,8 @@
 
     <!-- Hero: two overlapping ellipses are the single decorative motif -->
     <header class="hero">
+      <div class="hero-grid">
+      <div class="hero-art">
       <div class="mark">
         <svg viewBox="0 0 640 330" aria-hidden="true" preserveAspectRatio="none">
           <ellipse cx="320" cy="108" rx="316" ry="104"/>
@@ -255,20 +268,21 @@
         <p class="tagline">Engineer · Policy · Builder</p>
       </div>
       <p class="role-line">AI Engineer, Dojo Tech&nbsp;&nbsp;·&nbsp;&nbsp;G7 UK Youth Tech &amp; AI Delegate</p>
-      <a class="down" href="#about" aria-label="Scroll to the introduction">
-        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M13 3v19M6 15l7 7 7-7"/></svg>
-      </a>
-    </header>
-
-    <div class="column">
-
-    <section class="section" id="about" aria-label="About">
+      </div>
+      <section class="section" id="about" aria-label="About">
     <div class="bio">I build production AI products and advise on the policies that govern them.
 
 I&#39;m an AI Engineer at Dojo Tech. I also represent UK youth in AI and tech policy at the international level, presenting communiqué language to world leaders and heads of state.
 
 For a CV or a chat: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a></div>
     </section>
+      </div>
+      <a class="down" href="#work" aria-label="Scroll to selected work">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M13 3v19M6 15l7 7 7-7"/></svg>
+      </a>
+    </header>
+
+    <div class="column">
 
     <!-- ── Selected Work ─────────────────────────────────────────────────────── -->
     <section class="section" id="work">
