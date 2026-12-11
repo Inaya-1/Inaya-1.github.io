@@ -49,8 +49,8 @@
     .hero {
       min-height: 100svh;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center;
-      padding: 48px 24px 40px;
+      text-align: center; position: relative;
+      padding: 48px 24px 104px;
     }
 
     .mark {
@@ -79,7 +79,8 @@
     .role-line b { font-weight: 400; font-style: italic; color: var(--text); }
 
     .down {
-      margin-top: 28px; display: inline-flex; align-items: center; justify-content: center;
+      position: absolute; bottom: 32px; left: 50%; margin-left: -22px;
+      display: inline-flex; align-items: center; justify-content: center;
       width: 44px; height: 44px; color: var(--text); text-decoration: none;
       transition: transform .25s cubic-bezier(.32,.72,0,1);
     }
@@ -222,7 +223,7 @@
     @media (max-width: 600px) {
       html { font-size: 16px; }
       .menu a { font-size: 1.6rem; }
-      .hero { padding: 32px 16px 28px; }
+      .hero { padding: 32px 16px 92px; }
       .role-line { margin-top: 32px; }
       .section { margin-top: 72px; }
       .entry-header, .edu-header { flex-direction: column; gap: 0; }
