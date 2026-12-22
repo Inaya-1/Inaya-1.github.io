@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inaya Islam</title>
+  <title>Inaya Islam | AI Engineer and AI Policy</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="description" content="AI Engineer and G7 Youth Tech and AI Policy Delegate. Building production systems and advising on the governance around them." />
-  <meta property="og:title" content="Inaya Islam" />
-  <meta property="og:description" content="AI Engineer and G7 Youth Tech and AI Policy Delegate. Building production systems and advising on the governance around them." />
+  <meta name="description" content="AI Engineer at Dojo Tech. I build AI products used across the company, and was the UK signatory on technology for the 2026 G7 youth communiqué." />
+  <meta property="og:title" content="Inaya Islam | AI Engineer and AI Policy" />
+  <meta property="og:description" content="AI Engineer at Dojo Tech. I build AI products used across the company, and was the UK signatory on technology for the 2026 G7 youth communiqué." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://inaya.studio/" />
   <meta property="og:image" content="https://inaya.studio/og-image.png" />
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Inaya Islam: Engineer, Policy, Builder. AI Engineer at Dojo Tech and G7 UK Youth Tech and AI Delegate." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Inaya Islam" />
+  <meta name="twitter:title" content="Inaya Islam | AI Engineer and AI Policy" />
   <meta name="twitter:image" content="https://inaya.studio/og-image.png" />
   <link rel="canonical" href="https://inaya.studio/" />
 
@@ -53,6 +53,7 @@
     }
 
     a { color: inherit; }
+    h2, h3 { font: inherit; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
     main { opacity: 0; animation: fadein .6s ease .1s forwards; }
@@ -88,8 +89,7 @@
     .hero-grid { display: flex; flex-direction: column; align-items: center; width: 100%; }
     .hero-art { display: flex; flex-direction: column; align-items: center; width: 100%; }
     #about { margin-top: 40px; max-width: var(--col-w); text-align: left; }
-    .role-line { margin-top: 44px; color: var(--muted); }
-    .role-line b { font-weight: 400; font-style: italic; color: var(--text); }
+    .hero-links { margin-top: 24px; }
 
     .down {
       position: absolute; bottom: 32px; left: 50%; margin-left: -22px;
@@ -106,7 +106,10 @@
     .section { margin-top: 88px; scroll-margin-top: 24px; }
     .section:first-child { margin-top: 0; }
 
-    /* Collapsible sections (native <details>) */
+    /* Section titles: always visible ones, and collapsible sections (native <details>) */
+    .section-title, .fold > summary { text-align: center; font-style: italic; color: var(--muted); }
+    .section-title { padding-top: 8px; margin-bottom: 36px; }
+    .fold > summary h2 { display: inline; }
     .fold > summary {
       list-style: none; cursor: pointer; display: block; position: relative;
       text-align: center; font-style: italic; color: var(--muted);
@@ -114,7 +117,7 @@
       transition: color .15s;
     }
     .fold > summary::-webkit-details-marker { display: none; }
-    .fold > summary::after {
+    .section-title::after, .fold > summary::after {
       content: ""; display: block; width: 64px; height: 1px; background: var(--line); margin: 12px auto 0;
     }
     .fold > summary:hover { color: var(--accent); }
@@ -126,6 +129,7 @@
     }
     .fold:not([open]) > summary .chev { transform: rotate(-45deg); top: -1px; }
     .section:has(> .fold:not([open])) { margin-top: 28px; }
+    .section:not(:has(> .fold)) + .section:has(> .fold:not([open])) { margin-top: 56px; }
     .section:has(> .fold[open]) + .section:has(> .fold:not([open])) { margin-top: 56px; }
 
     /* Burger / section menu (top right, same two-ellipse motif as the hero) */
@@ -168,12 +172,11 @@
     body.menu-open { overflow: hidden; }
 
     .bio { white-space: pre-wrap; }
-    .bio a, .entry-link, .entry-demo summary, footer a {
+    .hero-links a, .entry-link, .entry-demo summary, footer a {
       text-decoration: none; border-bottom: 1px solid var(--line); transition: color .15s, border-color .15s;
     }
-    .bio a:hover, .entry-link:hover, .entry-demo summary:hover, footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .hero-links a:hover, .entry-link:hover, .entry-demo summary:hover, footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-    .group + .group { margin-top: 40px; }
     .group > summary {
       list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
       min-height: 44px; font-style: italic; color: var(--muted);
@@ -193,6 +196,7 @@
       display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 2px;
     }
     .entry-title, .edu-degree { font-style: italic; font-size: 1.3rem; line-height: 1.3; }
+    .entry-line .entry-title { display: inline; font-size: 1.15rem; }
     .entry-year, .edu-year { color: var(--muted); font-size: .9rem; white-space: nowrap; flex-shrink: 0; }
     .entry-sum { color: var(--text); margin-bottom: 2px; }
     .entry-tags, .edu-inst { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
@@ -234,7 +238,6 @@
       .hero-grid { flex-direction: row; justify-content: center; align-items: center; gap: clamp(96px, 12vw, 220px); max-width: 1480px; margin: 0 auto; }
       .hero-art { flex: 0 1 38rem; width: auto; }
       #about { flex: 0 1 24rem; margin-top: 0; }
-      .role-line { margin-top: 36px; }
     }
 
     .closing { margin-top: 72px; }
@@ -242,8 +245,8 @@
 
     /* ── Touch: 44px tap areas for text links without moving the underline ─── */
     @media (pointer: coarse), (max-width: 600px) {
-      .bio a, .entry-link, .entry-demo summary, .demo-note a, footer a { position: relative; }
-      .bio a::after, .entry-link::after, .entry-demo summary::after, .demo-note a::after, footer a::after {
+      .hero-links a, .entry-link, .entry-demo summary, .demo-note a, footer a { position: relative; }
+      .hero-links a::after, .entry-link::after, .entry-demo summary::after, .demo-note a::after, footer a::after {
         content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%);
       }
     }
@@ -253,7 +256,6 @@
       html { font-size: 16px; }
       .menu a { font-size: 1.6rem; }
       .hero { padding: 32px 16px 92px; }
-      .role-line { margin-top: 32px; }
       .section { margin-top: 72px; }
       .entry-header, .edu-header { flex-direction: column; gap: 0; }
     }
@@ -266,6 +268,7 @@
       :root { --muted: #4A443E; --line: rgba(46,42,38,0.4); }
     }
   </style>
+  <noscript><style>.menu-btn { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -281,8 +284,8 @@
     <div>
       <ul>
         <li><a href="#about">About</a></li>
+        <li><a href="#work">Selected Work</a></li>
         <li><a href="#policy">Tech and AI Policy</a></li>
-        <li><a href="#work">Technical Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#hackathons">Hackathons</a></li>
         <li><a href="#education">Education</a></li>
@@ -305,18 +308,14 @@
           <ellipse cx="320" cy="222" rx="316" ry="104"/>
         </svg>
         <h1 class="name">Inaya Islam</h1>
-        <p class="tagline">Engineer · Policy · Builder</p>
+        <p class="tagline">AI Engineer · AI Policy</p>
       </div>
-      <p class="role-line">AI Engineer, Dojo Tech&nbsp;&nbsp;·&nbsp;&nbsp;G7 UK Youth Tech &amp; AI Delegate</p>
       </div>
       <section class="section" id="about" aria-label="About">
-    <div class="bio">Hi! I&#39;m Inaya,
+    <div class="bio">Hi! I&#39;m Inaya.
 
-I build production AI products and advise on the policies that govern them.
-
-I&#39;m an AI Engineer at Dojo Tech. I represent the UK youth in AI and Tech policy at an international level, presenting policy proposals to World Leaders and Heads of State.
-
-Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a></div>
+I&#39;m an AI Engineer at Dojo Tech. I build AI products used across the company, and was the UK signatory on technology for the 2026 G7 youth communiqué.</div>
+    <p class="hero-links"><a href="mailto:inaya.k.islam@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/inaya-i/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Inaya-1" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     </section>
       </div>
       <a class="down" href="#work" aria-label="Scroll to selected work">
@@ -326,85 +325,33 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
 
     <div class="column">
 
-    <!-- ── Tech and AI Policy ────────────────────────────────────────────────── -->
-    <section class="section" id="policy">
-      <details class="fold">
-        <summary class="section-label" id="policy-label"><span>Tech and AI Policy</span><i class="chev" aria-hidden="true"></i></summary>
-        <div class="fold-body">
+    <!-- ── Selected Work ─────────────────────────────────────────────────────── -->
+    <section class="section" id="work" aria-labelledby="work-label">
+      <h2 class="section-title" id="work-label">Selected Work</h2>
 
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">G7 Youth Summit Communiqué</span>
+          <h3 class="entry-title">Conversational Analytics Tool</h3>
         </div>
-        <p class="entry-sum">Co-authored G7 youth recommendations on AI, Tech and Energy governance.</p>
-        <p class="entry-desc">UK delegate at the 2026 Y7 Summit in Paris. Communiqué handed to World Leaders and Heads of State, including Emmanuel Macron. Hosted by the French Embassy in the UK (Ambassador Hélène Duchêne). Met ministers, ambassadors, company leaders and government advisors on tech and AI policy, and learnt from researchers on how AI models can homogenise writing and diminish cultural nuance.</p>
-        <figure class="entry-photo">
-          <img src="media/y7-french-embassy.webp" width="440" height="794" loading="lazy" decoding="async" alt="A speaker at a lectern marked Ambassade de France au Royaume-Uni, beside a French flag and an EU flag." />
-          <figcaption>At the French Embassy in the UK.</figcaption>
-        </figure>
-        <a href="https://www.2026-y7-summit.paris/" class="entry-link" target="_blank" rel="noopener noreferrer">↗ 2026 Y7 Summit</a>
-        <a href="media/y7-2026-communique.pdf" class="entry-link" type="application/pdf" target="_blank" rel="noopener noreferrer">↗ Final communiqué (PDF)</a>
+        <p class="entry-sum">A chat tool that lets anyone at Dojo ask questions about company data.</p>
+        <div class="entry-tags">Akka, Java</div>
+        <p class="entry-desc">In production across the company. It draws on several data sources and creates charts and other shareable outputs, so people can easily pass on what they find.</p>
+        <span class="entry-link-dead">Internal at Dojo</span>
       </div>
 
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">Presented to the British Ambassador to France</span>
+          <h3 class="entry-title">Dojo Data Intelligence Platform</h3>
         </div>
-        <p class="entry-sum">Presented the delegation&#39;s recommendations to Sir Thomas Drew KCMG, British Ambassador to France, and Andrew Dalgleish, Deputy Head of Mission.</p>
+        <p class="entry-sum">Merchant analytics that account managers share with enterprise clients.</p>
+        <div class="entry-tags">Python, React, GCP</div>
+        <p class="entry-desc">Data as a service: account managers use it to put an enterprise customer's own data in front of them.</p>
+        <span class="entry-link-dead">Internal at Dojo</span>
       </div>
 
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">Chatham House Roundtable</span>
-        </div>
-        <p class="entry-sum">Roundtable on the G7 youth recommendations at Chatham House.</p>
-      </div>
-
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Media coverage</span>
-        </div>
-        <p class="entry-sum">G7 Youth summit covered by Le Figaro, Euronews and other European media.</p>
-        <p class="entry-desc">Coverage of the delegation&#39;s communiqué on pensions, debt, climate and AI.</p>
-        <a href="https://www.lefigaro.fr/conjoncture/retraites-dette-climat-on-nous-demande-de-tout-financer-les-jeunes-du-g7-face-aux-crises-mondiales-20260520" class="entry-link" target="_blank" rel="noopener noreferrer">↗ Le Figaro</a>
-        <a href="https://presseagence.fr/paris-g7-les-jeunes-du-y7-alertent-sur-une-polycrisie-menacant-le-pacte-entre-generations/" class="entry-link" target="_blank" rel="noopener noreferrer">↗ Presse Agence</a>
-        <a href="https://cdurable.info/y7-136-recommandations-de-la-jeunesse-engagee-aux-dirigeants-du-g7-pour-agir-contre-la-polycrise/" class="entry-link" target="_blank" rel="noopener noreferrer">↗ Cdurable</a>
-      </div>
-
-      
-        </div>
-      </details>
-    </section>
-
-    <!-- ── Technical Projects ─────────────────────────────────────────────────────── -->
-    <section class="section" id="work">
-      <details class="fold">
-        <summary class="section-label" id="work-label"><span>Technical Projects</span><i class="chev" aria-hidden="true"></i></summary>
-        <div class="fold-body">
-
-      <details class="group">
-        <summary class="group-label"><span>Personal</span><i class="chev" aria-hidden="true"></i></summary>
-
-<div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">ESG Collector</span>
-        </div>
-        <p class="entry-sum">Turns messy ESG data from portfolio companies into one checked dataset.</p>
-        <div class="entry-tags">Python, Streamlit, data validation, human review</div>
-        <p class="entry-desc">Portfolio companies report in mixed spreadsheets and emails. It flags gaps and jumps from one year to the next, and publishes only values a person has approved, so reports don&#39;t rest on unchecked numbers. Feeds the DDQ Copilot. Mock data: caught 13 of 13 planted problems.</p>
-        <a href="https://github.com/Inaya-1/esg-collector" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/esg-collector</a>
-        <details class="entry-demo">
-          <summary>Watch the demo (40 seconds)</summary>
-          <video controls preload="metadata" playsinline poster="media/esg-collector-poster.jpg" aria-label="Silent walkthrough of the ESG Collector (40 seconds): reading files, the review screen, the DDQ before and after, and the measured results">
-            <source src="media/esg-collector-demo.mp4" type="video/mp4" />
-            Your browser can&#39;t play this video. <a href="media/esg-collector-demo.mp4">Open the file directly</a>.
-          </video>
-        </details>
-      </div>
-
-<div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">DDQ Copilot</span>
+          <h3 class="entry-title">DDQ Copilot</h3>
         </div>
         <p class="entry-sum">Drafts cited answers to investor due diligence questionnaires.</p>
         <div class="entry-tags">Python, Streamlit, retrieval, evaluation</div>
@@ -412,16 +359,36 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
         <a href="https://github.com/Inaya-1/ddq-copilot" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/ddq-copilot</a>
         <details class="entry-demo">
           <summary>Watch the demo (42 seconds)</summary>
-          <video controls preload="metadata" playsinline poster="media/ddq-copilot-poster.jpg" aria-label="Silent walkthrough of the DDQ Copilot (42 seconds): a questionnaire, three drafted answers (ready, needs review, can&#39;t answer), an off-topic answer now held back for review, and the measured results">
+          <video controls preload="none" playsinline data-poster="media/ddq-copilot-poster.jpg" aria-label="Silent walkthrough of the DDQ Copilot (42 seconds): a questionnaire, three drafted answers (ready, needs review, can&#39;t answer), an off-topic answer now held back for review, and the measured results">
             <source src="media/ddq-copilot-demo.mp4" type="video/mp4" />
             Your browser can&#39;t play this video. <a href="media/ddq-copilot-demo.mp4">Open the file directly</a>.
           </video>
         </details>
       </div>
 
-<div class="entry">
+      <details class="group">
+        <summary class="group-label"><span>More projects</span><i class="chev" aria-hidden="true"></i></summary>
+
+      <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">Invoice Triage</span>
+          <h3 class="entry-title">ESG Collector</h3>
+        </div>
+        <p class="entry-sum">Turns messy ESG data from portfolio companies into one checked dataset.</p>
+        <div class="entry-tags">Python, Streamlit, data validation, human review</div>
+        <p class="entry-desc">Portfolio companies report in mixed spreadsheets and emails. It flags gaps and jumps from one year to the next, and publishes only values a person has approved, so reports don&#39;t rest on unchecked numbers. Feeds the DDQ Copilot. Mock data: caught 13 of 13 planted problems.</p>
+        <a href="https://github.com/Inaya-1/esg-collector" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/esg-collector</a>
+        <details class="entry-demo">
+          <summary>Watch the demo (40 seconds)</summary>
+          <video controls preload="none" playsinline data-poster="media/esg-collector-poster.jpg" aria-label="Silent walkthrough of the ESG Collector (40 seconds): reading files, the review screen, the DDQ before and after, and the measured results">
+            <source src="media/esg-collector-demo.mp4" type="video/mp4" />
+            Your browser can&#39;t play this video. <a href="media/esg-collector-demo.mp4">Open the file directly</a>.
+          </video>
+        </details>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Invoice Triage</h3>
         </div>
         <p class="entry-sum">Matches supplier invoices to purchase orders and flags exceptions.</p>
         <div class="entry-tags">Python, Streamlit, document processing, evaluation</div>
@@ -429,31 +396,33 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
         <a href="https://github.com/Inaya-1/invoice-triage" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/invoice-triage</a>
         <details class="entry-demo">
           <summary>Watch the demo (45 seconds)</summary>
-          <video controls preload="metadata" playsinline poster="media/invoice-triage-poster.jpg" aria-label="Silent walkthrough of Invoice Triage (45 seconds): reading 200 invoices, flagging problems for a person, and the measured results with their limits">
+          <video controls preload="none" playsinline data-poster="media/invoice-triage-poster.jpg" aria-label="Silent walkthrough of Invoice Triage (45 seconds): reading 200 invoices, flagging problems for a person, and the measured results with their limits">
             <source src="media/invoice-triage-demo.mp4" type="video/mp4" />
             Your browser can&#39;t play this video. <a href="media/invoice-triage-demo.mp4">Open the file directly</a>.
           </video>
         </details>
       </div>
+
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">SustainaBITE</span>
+          <h3 class="entry-title">SustainaBITE</h3>
         </div>
         <p class="entry-sum">Plans dinners that use up food before it expires.</p>
         <div class="entry-tags">Python, Streamlit, optimisation, evaluation</div>
-        <p class="entry-desc">Food waste is a daily, avoidable cost. Plans around what is about to expire, within diet and allergy limits that are never broken. Mock data: wasted 34% less allowed food than random dinners; 0 allergen or expiry violations in 600 plans.</p>
+        <p class="entry-desc">Food waste is a daily, avoidable cost. Plans around what is about to expire, within diet and allergy limits that are never broken. Mock data: wasted 21% less at-risk food than random dinners overall, or 34% less counting only food the diet allows; 0 allergen or expiry violations in 600 plans.</p>
         <a href="https://github.com/Inaya-1/sustainabite-planner" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/sustainabite-planner</a>
         <details class="entry-demo">
           <summary>Watch the concept (32 seconds)</summary>
-          <video controls preload="metadata" playsinline poster="media/sustainabite-poster.jpg" aria-label="Silent concept video for SustainaBITE (32 seconds): how it works from fridge to shopping list, optional cycle syncing with guidance linked to NHS pages, the food waste counter, and what is built so far">
+          <video controls preload="none" playsinline data-poster="media/sustainabite-poster.jpg" aria-label="Silent concept video for SustainaBITE (32 seconds): how it works from fridge to shopping list, optional cycle syncing with guidance linked to NHS pages, the food waste counter, and what is built so far">
             <source src="media/sustainabite-demo.mp4" type="video/mp4" />
             Your browser can&#39;t play this video. <a href="media/sustainabite-demo.mp4">Open the file directly</a>.
           </video>
         </details>
       </div>
+
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">Scuba.ai</span>
+          <h3 class="entry-title">Scuba.ai</h3>
         </div>
         <p class="entry-sum">A vision AI diving buddy built for the Gemini Live Agent Challenge.</p>
         <div class="entry-tags">Python, React, Gemini, voice and camera</div>
@@ -461,54 +430,76 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
         <a href="https://github.com/Inaya-1/Scuba-ai" class="entry-link" target="_blank" rel="noopener noreferrer">↗ github.com/Inaya-1/Scuba-ai</a>
         <a href="https://www.youtube.com/watch?v=QBh5830G_LY" class="entry-link" target="_blank" rel="noopener noreferrer">↗ Watch the demo on YouTube</a>
       </div>
-      </details>
 
-      <details class="group">
-        <summary class="group-label"><span>Enterprise</span><i class="chev" aria-hidden="true"></i></summary>
-
-<div class="entry">
+      <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">Dojo Data Intelligence Platform</span>
-        </div>
-        <p class="entry-sum">Merchant analytics that account managers share with enterprise clients.</p>
-        <div class="entry-tags">Python, React, GCP</div>
-        <p class="entry-desc">Data as a service: account managers use it to put an enterprise customer's own data in front of them.</p>
-        <span class="entry-link-dead">— internal</span>
-      </div>
-
-<div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Conversational Analytics Tool</span>
-        </div>
-        <p class="entry-sum">A chat tool that lets anyone at Dojo ask questions about company data.</p>
-        <div class="entry-tags">Akka, Java</div>
-        <p class="entry-desc">In production across the company. It draws on several data sources and creates charts and other shareable outputs, so people can easily pass on what they find.</p>
-        <span class="entry-link-dead">— internal</span>
-      </div>
-
-<div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">#ask-data Slack Bot</span>
+          <h3 class="entry-title">#ask-data Slack Bot</h3>
         </div>
         <p class="entry-sum">Answers the data team&#39;s questions in Slack.</p>
         <div class="entry-tags">Python, RAG, GCP Cloud Run, ChromaDB</div>
         <p class="entry-desc">Searches internal docs for an answer and routes anything it can't answer to the right stakeholder.</p>
-        <span class="entry-link-dead">— internal</span>
+        <span class="entry-link-dead">Internal at Dojo</span>
       </div>
       </details>
+    </section>
+
+    <!-- ── Tech and AI Policy ────────────────────────────────────────────────── -->
+    <section class="section" id="policy" aria-labelledby="policy-label">
+      <h2 class="section-title" id="policy-label">Tech and AI Policy</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">G7 Youth Summit Communiqué</h3>
         </div>
+        <p class="entry-sum">Co-authored G7 youth recommendations on AI, Tech and Energy governance.</p>
+        <figure class="entry-photo">
+          <img src="media/y7-french-embassy.webp" width="440" height="794" loading="lazy" decoding="async" alt="A speaker at a lectern marked Ambassade de France au Royaume-Uni, beside a French flag and an EU flag." />
+          <figcaption>At the French Embassy in the UK.</figcaption>
+        </figure>
+        <p class="entry-desc">UK delegate at the 2026 Y7 Summit in Paris. Communiqué handed to World Leaders and Heads of State, including Emmanuel Macron. Hosted by the French Embassy in the UK (Ambassador Hélène Duchêne). Met ministers, ambassadors, company leaders and government advisors on tech and AI policy, and learnt from researchers on how AI models can homogenise writing and diminish cultural nuance.</p>
+        <a href="https://www.2026-y7-summit.paris/" class="entry-link" target="_blank" rel="noopener noreferrer">↗ 2026 Y7 Summit</a>
+        <a href="media/y7-2026-communique.pdf" class="entry-link" type="application/pdf" target="_blank" rel="noopener noreferrer">↗ Final communiqué (PDF)</a>
+      </div>
+
+      <details class="group">
+        <summary class="group-label"><span>More policy work</span><i class="chev" aria-hidden="true"></i></summary>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Presented to the British Ambassador to France</h3>
+        </div>
+        <p class="entry-sum">Presented the delegation&#39;s recommendations to Sir Thomas Drew KCMG, British Ambassador to France, and Andrew Dalgleish, Deputy Head of Mission.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Chatham House Roundtable</h3>
+        </div>
+        <p class="entry-sum">Roundtable on the G7 youth recommendations at Chatham House.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Media coverage</h3>
+        </div>
+        <p class="entry-sum">G7 Youth summit covered by Le Figaro, Euronews and other European media.</p>
+        <p class="entry-desc">Coverage of the delegation&#39;s communiqué on pensions, debt, climate and AI.</p>
+        <a href="https://www.lefigaro.fr/conjoncture/retraites-dette-climat-on-nous-demande-de-tout-financer-les-jeunes-du-g7-face-aux-crises-mondiales-20260520" class="entry-link" target="_blank" rel="noopener noreferrer">↗ Le Figaro</a>
+        <a href="https://presseagence.fr/paris-g7-les-jeunes-du-y7-alertent-sur-une-polycrisie-menacant-le-pacte-entre-generations/" class="entry-link" target="_blank" rel="noopener noreferrer">↗ Presse Agence</a>
+        <a href="https://cdurable.info/y7-136-recommandations-de-la-jeunesse-engagee-aux-dirigeants-du-g7-pour-agir-contre-la-polycrise/" class="entry-link" target="_blank" rel="noopener noreferrer">↗ Cdurable</a>
+      </div>
       </details>
     </section>
 
     <!-- ── Experience ────────────────────────────────────────────────────────── -->
     <section class="section" id="experience">
       <details class="fold">
-        <summary class="section-label" id="experience-label"><span>Experience</span><i class="chev" aria-hidden="true"></i></summary>
+        <summary class="section-label" id="experience-label"><h2>Experience</h2><i class="chev" aria-hidden="true"></i></summary>
         <div class="fold-body">
 
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">G7 Youth Tech and AI Delegate</span>
+          <h3 class="entry-title">G7 Youth Tech and AI Delegate</h3>
           <span class="entry-year">Jan 2026 to Present</span>
         </div>
         <div class="entry-tags">Y7 / UK FCDO · Paris, France</div>
@@ -516,7 +507,7 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
 
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">AI Engineer</span>
+          <h3 class="entry-title">AI Engineer</h3>
           <span class="entry-year">July 2022 to Present</span>
         </div>
         <div class="entry-tags">Dojo Tech · London, UK</div>
@@ -525,7 +516,7 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
 
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">Internships</span>
+          <h3 class="entry-title">Internships</h3>
           <span class="entry-year">2022</span>
         </div>
         <p class="entry-desc">Data &amp; AI Analyst at Investec (June). ServiceNow Analyst at Urenco (April to June).</p>
@@ -537,61 +528,36 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
     <!-- ── Hackathons ───────────────────────────────────────────────────────── -->
     <section class="section" id="hackathons">
       <details class="fold">
-        <summary class="section-label" id="hackathons-label"><span>Hackathons</span><i class="chev" aria-hidden="true"></i></summary>
+        <summary class="section-label" id="hackathons-label"><h2>Hackathons</h2><i class="chev" aria-hidden="true"></i></summary>
         <div class="fold-body">
 
       <div class="entry">
         <div class="entry-header">
-          <span class="entry-title">Imperial College London STEMM Hackathon</span>
+          <h3 class="entry-title">Imperial College London STEMM Hackathon</h3>
           <span class="entry-year">1st place</span>
         </div>
         <div class="entry-tags">Web, GIS, Humanitarian</div>
         <p class="entry-desc">Led a team of five to build a web app tracking refugee rebuilding efforts for Action for Humanity. The charity is now implementing the housing solutions.</p>
       </div>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Google × Dojo Hackathon</span>
-          <span class="entry-year">1st place</span>
-        </div>
-        <div class="entry-tags">GCP, Billing, Internal</div>
-        <p class="entry-desc">Built an itemised billing system on GCP. Internal hackathon.</p>
+      <div class="entry entry-line">
+        <h3 class="entry-title">Google × Dojo Hackathon</h3> · 1st place · Built an itemised billing system on GCP.
       </div>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">AKKA × Dojo Hackathon</span>
-          <span class="entry-year">1st place</span>
-        </div>
-        <div class="entry-tags">SQL, Data</div>
-        <p class="entry-desc">Built a dynamic SQL query builder.</p>
+      <div class="entry entry-line">
+        <h3 class="entry-title">AKKA × Dojo Hackathon</h3> · 1st place · Built a dynamic SQL query builder.
       </div>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Dojo × LAET Hackathon</span>
-          <span class="entry-year">1st place</span>
-        </div>
-        <div class="entry-tags">Web, Fintech, Tax</div>
-        <p class="entry-desc">Led a team of ten to build a digital taxation and receipts app.</p>
+      <div class="entry entry-line">
+        <h3 class="entry-title">Dojo × LAET Hackathon</h3> · 1st place · Led a team of ten to build a digital taxation and receipts app.
       </div>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Cur8 Capital EdTech Hackathon</span>
-          <span class="entry-year">1st place</span>
-        </div>
-        <div class="entry-tags">EdTech, Gamification, Web</div>
-        <p class="entry-desc">Led a team of four to build a gamified STEM learning platform.</p>
+      <div class="entry entry-line">
+        <h3 class="entry-title">Cur8 Capital EdTech Hackathon</h3> · 1st place · Led a team of four to build a gamified STEM learning platform.
       </div>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Investec Hackathon</span>
-          <span class="entry-year">Finalist</span>
-        </div>
-        <div class="entry-tags">PowerBI, AI, Sustainability</div>
-        <p class="entry-desc">Built a sustainability platform for green investment decisions. Finalist across the company.</p>
+      <div class="entry entry-line">
+        <h3 class="entry-title">Investec Hackathon</h3> · Finalist · Built a sustainability platform for green investment decisions.
       </div>
         </div>
       </details>
@@ -600,19 +566,19 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
     <!-- ── Education ─────────────────────────────────────────────────────────── -->
     <section class="section" id="education">
       <details class="fold">
-        <summary class="section-label" id="education-label"><span>Education</span><i class="chev" aria-hidden="true"></i></summary>
+        <summary class="section-label" id="education-label"><h2>Education</h2><i class="chev" aria-hidden="true"></i></summary>
         <div class="fold-body">
 
       <div class="edu-entry">
         <div class="edu-header">
-          <span class="edu-degree">BSc Digital and Technology Solutions (Data Science)</span>
+          <h3 class="edu-degree">BSc Digital and Technology Solutions (Data Science)</h3>
         </div>
         <div class="edu-inst">QA University of Roehampton · Degree apprenticeship · First Class Honours</div>
       </div>
 
       <div class="edu-entry">
         <div class="edu-header">
-          <span class="edu-degree">A Levels</span>
+          <h3 class="edu-degree">A Levels</h3>
         </div>
         <div class="edu-inst">London Academy of Excellence Tottenham</div>
         <p class="edu-desc">Chemistry, Biology, Computer Science, Mathematics (AS), EPQ.</p>
@@ -654,9 +620,27 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
 
       function reveal(id, smooth) {
         var sec = document.getElementById(id); if (!sec) return;
-        var d = sec.querySelector('details.fold'); if (d) d.open = true;
+        var d = sec.querySelector(':scope > details.fold'); if (d) d.open = true;
         sec.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
       }
+
+      // After choosing from the menu, keyboard focus moves to that section's title
+      function focusSection(id) {
+        var sec = document.getElementById(id); if (!sec) return;
+        var t = sec.querySelector(':scope > details.fold > summary, :scope > .section-title') || sec;
+        if (t.tagName !== 'SUMMARY') t.tabIndex = -1;
+        t.focus({ preventScroll: true });
+      }
+
+      // Posters load only once their demo is opened
+      document.querySelectorAll('details.entry-demo').forEach(function (d) {
+        function load() {
+          var v = d.querySelector('video[data-poster]');
+          if (d.open && v) { v.poster = v.getAttribute('data-poster'); v.removeAttribute('data-poster'); }
+        }
+        d.addEventListener('toggle', load);
+        load();
+      });
 
       btn.addEventListener('click', function () { setMenu(menu.hidden); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
@@ -667,6 +651,7 @@ Contact me: <a href="mailto:inaya.k.islam@gmail.com">inaya.k.islam@gmail.com</a>
         var id = a.getAttribute('href').slice(1);
         setMenu(false);
         reveal(id, true);
+        focusSection(id);
         history.replaceState(null, '', '#' + id);
       });
 
