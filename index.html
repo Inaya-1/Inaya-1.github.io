@@ -220,8 +220,9 @@
     .demo-note { color: var(--muted); font-size: .85rem; font-style: italic; margin-top: 6px; }
     .demo-note a { text-decoration: none; border-bottom: 1px solid var(--line); }
 
-    /* ── Architecture diagram (HTML and CSS only; reuses the demo toggle styles) ── */
-    .arch { --arch-gap: 34px; --c: calc((100% - 2 * var(--arch-gap)) / 3); margin-top: 14px; }
+    /* ── Architecture diagram (HTML and CSS only, always visible) ── */
+    .arch-title { font-style: italic; font-weight: 400; font-size: 1.05rem; color: var(--muted); margin: 20px 0 0; line-height: 1.4; }
+    .arch { --arch-gap: 34px; --c: calc((100% - 2 * var(--arch-gap)) / 3); margin-top: 12px; }
     .arch ol, .arch ul { list-style: none; margin: 0; padding: 0; }
     .arch .node {
       border: 1px solid var(--muted); border-radius: 3px; padding: 10px 12px; text-align: center;
@@ -500,8 +501,7 @@ I&#39;m an AI Engineer at Dojo, a UK fintech. I build AI products used across th
         <div class="entry-tags">Java, Akka, React, MCP, DataHub, multi-agent systems, evaluation</div>
         <p class="entry-desc">I built an AI agent that lets anyone at Dojo ask questions about company data and get answers with charts they can share. It chooses which data sources to use, works through the question step by step, and saves its progress along the way. I also built in tracing and testing, so we can see how each answer was reached and check its quality. In production across the company.</p>
         <span class="entry-link-dead">Internal at Dojo</span>
-        <details class="entry-demo entry-how">
-          <summary>How it works</summary>
+        <h4 class="arch-title">How it works</h4>
           <div class="arch">
             <div class="arch-main">
               <ol class="arch-top">
@@ -540,7 +540,7 @@ I&#39;m an AI Engineer at Dojo, a UK fintech. I build AI products used across th
               </ul>
             </div>
           </div>
-        </details>
+
       </div>
 
       <div class="entry">
